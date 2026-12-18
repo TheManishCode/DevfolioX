@@ -1,0 +1,28 @@
+# Dependabot: security updates first, then a weekly version sweep.
+#
+# This repository had no Dependabot config, so the only thing that ever looked at its dependencies was the CI audit
+# step, which went red in October and stayed red. Security updates are enabled for the repository itself; this file
+# makes them arrive grouped rather than one pull request per advisory, and adds the weekly version updates that keep
+# the tree from drifting far enough that a security fix turns into a rewrite.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
